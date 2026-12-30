@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>آية الكرسي — استماع وترديد مقطع بمقطع</title>
+  <meta name="description" content="استمع إلى آية الكرسي بصوت خاشع واضغط على أي مقطع لسماعه بوضوح وسلاسة." />
+  <meta name="theme-color" content="#0F5132" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="آية الكرسي" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230F5132'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23D4AF37' stroke-width='4'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='38' fill='%23FBF8F1' font-family='serif'%3E%D8%A2%D9%8A%D8%A9%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F4EA;
+      --bg-card: #FFFDF8;
+      --emerald: #0F5132;
+      --emerald-dark: #0A3A23;
+      --emerald-soft: #E7F3EC;
+      --gold: #B8891E;
+      --gold-bright: #D4A437;
+      --gold-soft: #FBF1D6;
+      --text: #1F2421;
+      --muted: #5F6B64;
+      --border: #E7DEC8;
+      --shadow: 0 12px 32px rgba(15, 81, 50, 0.08);
+      --quran-size: 31px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top center, rgba(212, 164, 55, 0.14), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(15, 81, 50, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      padding: 16px 14px 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #FFFDF8;
+      border-radius: 24px;
+      padding: 20px 18px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(15, 81, 50, 0.22);
+      border: 1px solid rgba(212, 164, 55, 0.35);
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 164, 55, 0.28);
+      pointer-events: none;
+    }
+
+    .dedication {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 164, 55, 0.2);
+      border: 1px solid rgba(212, 164, 55, 0.45);
+      color: #FBE9B7;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      margin: 4px 0 14px;
+      font-family: 'Amiri Quran', serif;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #FFFFFF;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 253, 248, 0.88);
+    }
+
+    /* Primary Controls Card */
+    .controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .main-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-big {
+      border: none;
+      border-radius: 20px;
+      padding: 16px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
+      user-select: none;
+      min-height: 102px;
+    }
+
+    .btn-big:active {
+      transform: scale(0.97);
+    }
+
+    .btn-play-full {
+      background: linear-gradient(145deg, #156A43, var(--emerald));
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(15, 81, 50, 0.25);
+    }
+
+    .btn-play-full.is-playing {
+      background: linear-gradient(145deg, #B91C1C, #991B1B);
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.26);
+    }
+
+    .btn-play-guided {
+      background: linear-gradient(145deg, #D9A938, var(--gold));
+      color: #FFFDF8;
+      box-shadow: 0 10px 22px rgba(184, 137, 30, 0.24);
+    }
+
+    .btn-play-guided.is-playing {
+      background: linear-gradient(145deg, #B91C1C, #991B1B);
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.26);
+    }
+
+    .btn-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon-circle svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .btn-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #EFE7D4;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-bright), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .time-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Secondary Controls Row */
+    .secondary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: #FAF6EC;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Reciters */
+    .reciters-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .reciter-btn {
+      border: 1.5px solid var(--border);
+      background: #FAF6EC;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 9px 6px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .reciter-btn strong {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .reciter-btn span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .reciter-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(15, 81, 50, 0.2);
+    }
+
+    .reciter-btn.active span {
+      color: #FBE9B7;
+    }
+
+    /* Spotlight Banner */
+    .spotlight {
+      background: linear-gradient(135deg, #FFFBF0 0%, #FBF1D6 100%);
+      border: 1.5px solid rgba(184, 137, 30, 0.45);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 76px;
+    }
+
+    .spotlight-hint {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #6B4E0B;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .spotlight-text {
+      font-family: 'Amiri Quran', serif;
+      font-size: 28px;
+      line-height: 1.65;
+      color: var(--emerald-dark);
+      padding: 0 4px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .sound-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .sound-wave i {
+      display: block;
+      width: 4px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--gold);
+      transition: height 0.2s ease;
+    }
+
+    .spotlight.speaking .sound-wave i {
+      animation: wave 0.7s infinite ease-in-out;
+    }
+    .spotlight.speaking .sound-wave i:nth-child(2) { animation-delay: 0.15s; }
+    .spotlight.speaking .sound-wave i:nth-child(3) { animation-delay: 0.3s; }
+    .spotlight.speaking .sound-wave i:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes wave {
+      0%, 100% { height: 7px; }
+      50% { height: 22px; }
+    }
+
+    /* Mushaf Phrases Card */
+    .mushaf-card {
+      background: var(--bg-card);
+      border: 2px solid #DFCFA8;
+      border-radius: 28px;
+      padding: 20px 14px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .bismillah {
+      text-align: center;
+      font-family: 'Amiri Quran', serif;
+      font-size: 26px;
+      color: var(--emerald);
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .phrases-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .phrase-btn {
+      font-family: 'Amiri Quran', serif;
+      font-size: var(--quran-size);
+      color: var(--text);
+      background: #FCF9F2;
+      border: 1.5px solid #EAE0C8;
+      border-radius: 18px;
+      padding: 8px 16px 14px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, color 0.16s ease, box-shadow 0.16s ease;
+      line-height: 1.85;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .phrase-btn:hover {
+      background: #F6EFE0;
+      border-color: #D8C493;
+    }
+
+    .phrase-btn:active {
+      transform: scale(0.97);
+    }
+
+    .phrase-num {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #EFE7D4;
+      color: #6B5728;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .phrase-btn.active {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: var(--gold-bright);
+      color: var(--emerald-dark);
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(184, 137, 30, 0.28);
+      z-index: 2;
+    }
+
+    .phrase-btn.active .phrase-num {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .ayah-end {
+      width: 100%;
+      text-align: center;
+      font-family: 'Amiri Quran', serif;
+      font-size: 26px;
+      color: var(--gold);
+      padding-top: 8px;
+      user-select: none;
+    }
+
+    .status-toast {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #991B1B;
+      background: #FEE2E2;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: none;
+    }
+
+    .status-toast.show {
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 4px 8px;
+    }
+
+    @media (max-width: 440px) {
+      :root { --quran-size: 27px; }
+      .header h1 { font-size: 32px; }
+      .btn-big { font-size: 15px; min-height: 94px; padding: 14px 10px; }
+      .spotlight-text { font-size: 24px; }
+      .phrase-btn { padding: 6px 13px 12px; width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="dedication">🤲 اللهم احفظ أمي وبارك في عمرها</div>
+      <h1>آيَةُ الْكُرْسِيِّ</h1>
+      <p>سورة البقرة • الآية ٢٥٥</p>
+    </header>
+
+    <section class="controls-card" aria-label="التحكم في الصوت">
+      <div class="main-actions">
+        <button id="btnFull" class="btn-big btn-play-full" type="button" aria-label="تشغيل الآية كاملة">
+          <span class="btn-icon-circle" id="fullIcon">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span id="fullLabel">اسمع الآية كاملة</span>
+          <span class="btn-sub" id="fullSub">بصوت الشيخ الحصري</span>
+        </button>
+
+        <button id="btnGuided" class="btn-big btn-play-guided" type="button" aria-label="تشغيل مقطع بمقطع">
+          <span class="btn-icon-circle" id="guidedIcon">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+          <span id="guidedLabel">مقطع بمقطع</span>
+          <span class="btn-sub">بالراحة للترديد والحفظ</span>
+        </button>
+      </div>
+
+      <div class="progress-wrap">
+        <span class="time-label" id="timeCurrent">0:00</span>
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="time-label" id="timeTotal">0:00</span>
+      </div>
+
+      <div class="secondary-row">
+        <button id="btnRepeat" class="pill-btn" type="button" aria-pressed="false">
+          <span>🔁</span>
+          <span>تكرار الآية</span>
+        </button>
+
+        <div class="font-controls" aria-label="حجم الخط">
+          <button id="btnFontDown" class="pill-btn" type="button" aria-label="تصغير الخط">أ-</button>
+          <button id="btnFontUp" class="pill-btn" type="button" aria-label="تكبير الخط">أ+</button>
+        </div>
+      </div>
+
+      <div class="reciters-row" id="recitersRow" aria-label="اختيار القارئ"></div>
+    </section>
+
+    <div class="spotlight" id="spotlight" aria-live="polite">
+      <div class="spotlight-hint" id="spotlightHint">
+        <span>👆</span>
+        <span>اضغطي على أي مقطع تحت عشان يتقال بصوت الشيخ فوراً</span>
+      </div>
+      <div class="spotlight-text" id="spotlightText" style="display:none;"></div>
+      <div class="sound-wave" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <div class="status-toast" id="statusToast"></div>
+
+    <section class="mushaf-card" aria-label="مقاطع آية الكرسي">
+      <div class="bismillah">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div>
+      <div class="phrases-container" id="phrasesContainer"></div>
+      <div class="ayah-end">﴿ صدق الله العظيم • ٢٥٥ ﴾</div>
+    </section>
+
+    <footer class="footer">
+      اضغطي على أي مقطع لسماعه • أو اضغطي الزر الأخضر لسماع الآية كاملة
+    </footer>
+  </main>
+
+  <script>
+    const QURAN_DATA = {"phrases":[{"id":1,"text":"ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ"},{"id":2,"text":"ٱلْحَىُّ ٱلْقَيُّومُ ۚ"},{"id":3,"text":"لَا تَأْخُذُهُۥ سِنَةٌۭ"},{"id":4,"text":"وَلَا نَوْمٌۭ ۚ"},{"id":5,"text":"لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ"},{"id":6,"text":"وَمَا فِى ٱلْأَرْضِ ۗ"},{"id":7,"text":"مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ"},{"id":8,"text":"إِلَّا بِإِذْنِهِۦ ۚ"},{"id":9,"text":"يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ"},{"id":10,"text":"وَمَا خَلْفَهُمْ ۖ"},{"id":11,"text":"وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ"},{"id":12,"text":"إِلَّا بِمَا شَآءَ ۚ"},{"id":13,"text":"وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ"},{"id":14,"text":"وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ"},{"id":15,"text":"وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ"}],"reciters":[{"id":"husary","name":"الشيخ الحصري","subtitle":"واضح ومرتل","url":"https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/002255.mp3","timings":[[1200,5800],[5810,9500],[10250,12980],[12990,15850],[16250,18950],[18960,21250],[22500,28120],[28130,30450],[31100,33940],[33950,35670],[35680,41500],[41510,44700],[44710,51940],[51950,56100],[56300,59830]]},{"id":"minshawi","name":"الشيخ المنشاوي","subtitle":"خاشع ومؤثر","url":"https://verses.quran.foundation/Minshawi/Murattal/mp3/002255.mp3","timings":[[600,5930],[5940,9550],[10050,13550],[13560,16050],[16350,19710],[19720,22450],[22850,29440],[29450,32450],[33000,36800],[36810,39650],[40000,46770],[46780,51900],[52050,58210],[58220,63070],[63080,66520]]},{"id":"alafasy","name":"الشيخ العفاسي","subtitle":"عذب وجميل","url":"https://verses.quran.foundation/Alafasy/mp3/002255.mp3","timings":[[40,4580],[4590,8100],[8110,10810],[10820,13880],[13890,16320],[16330,18300],[18310,23790],[23800,25910],[25920,28680],[28690,30220],[30230,36320],[36330,40070],[40080,44580],[44590,47900],[47910,51590]]}]};
+
+    // State
+    let currentReciterIndex = 0;
+    let isRepeat = false;
+    let mode = "idle"; // "idle" | "full" | "single" | "guided"
+    let activePhraseIndex = -1;
+    let stopAtSec = null;
+    let rafId = null;
+    let guidedTimer = null;
+    let fontSize = 31;
+
+    // Single unified audio element for instant phrase seeking & iOS Safari reliability
+    const audio = new Audio();
+    audio.preload = "auto";
+
+    // DOM elements
+    const btnFull = document.getElementById("btnFull");
+    const fullIcon = document.getElementById("fullIcon");
+    const fullLabel = document.getElementById("fullLabel");
+    const fullSub = document.getElementById("fullSub");
+
+    const btnGuided = document.getElementById("btnGuided");
+    const guidedIcon = document.getElementById("guidedIcon");
+    const guidedLabel = document.getElementById("guidedLabel");
+
+    const btnRepeat = document.getElementById("btnRepeat");
+    const btnFontUp = document.getElementById("btnFontUp");
+    const btnFontDown = document.getElementById("btnFontDown");
+    const recitersRow = document.getElementById("recitersRow");
+    const phrasesContainer = document.getElementById("phrasesContainer");
+    const spotlight = document.getElementById("spotlight");
+    const spotlightHint = document.getElementById("spotlightHint");
+    const spotlightText = document.getElementById("spotlightText");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const timeCurrent = document.getElementById("timeCurrent");
+    const timeTotal = document.getElementById("timeTotal");
+    const statusToast = document.getElementById("statusToast");
+
+    const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    const PAUSE_SVG = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+    const SPEAKER_SVG = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+
+    const arabicDigits = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+    function toArabicNum(n) {
+      return String(n).replace(/\d/g, d => arabicDigits[Number(d)]);
+    }
+
+    const phraseButtons = [];
+
+    function showToast(msg) {
+      statusToast.textContent = msg;
+      statusToast.classList.add("show");
+      setTimeout(() => statusToast.classList.remove("show"), 4000);
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function clearHighlights() {
+      phraseButtons.forEach(btn => btn.classList.remove("active"));
+    }
+
+    function highlightPhrase(idx, scrollIntoView = false) {
+      if (idx === activePhraseIndex && phraseButtons[idx]?.classList.contains("active")) return;
+      activePhraseIndex = idx;
+      clearHighlights();
+      const btn = phraseButtons[idx];
+      if (btn) {
+        btn.classList.add("active");
+        spotlightHint.style.display = "none";
+        spotlightText.style.display = "block";
+        spotlightText.textContent = QURAN_DATA.phrases[idx].text;
+        spotlight.classList.add("speaking");
+        if (scrollIntoView) {
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    function updateButtonsUI() {
+      const reciter = QURAN_DATA.reciters[currentReciterIndex];
+
+      if (mode === "full") {
+        btnFull.classList.add("is-playing");
+        fullIcon.innerHTML = PAUSE_SVG;
+        fullLabel.textContent = "إيقاف التلاوة";
+        fullSub.textContent = "جاري التشغيل • " + reciter.name;
+      } else {
+        btnFull.classList.remove("is-playing");
+        fullIcon.innerHTML = PLAY_SVG;
+        fullLabel.textContent = "اسمع الآية كاملة";
+        fullSub.textContent = "بصوت " + reciter.name;
+      }
+
+      if (mode === "guided") {
+        btnGuided.classList.add("is-playing");
+        guidedIcon.innerHTML = PAUSE_SVG;
+        guidedLabel.textContent = "إيقاف القراءة";
+      } else {
+        btnGuided.classList.remove("is-playing");
+        guidedIcon.innerHTML = SPEAKER_SVG;
+        guidedLabel.textContent = "مقطع بمقطع";
+      }
+    }
+
+    function stopAllAudio(clearVisual = false) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (guidedTimer) {
+        clearTimeout(guidedTimer);
+        guidedTimer = null;
+      }
+      stopAtSec = null;
+      audio.pause();
+      mode = "idle";
+      spotlight.classList.remove("speaking");
+      updateButtonsUI();
+      if (clearVisual) {
+        clearHighlights();
+        activePhraseIndex = -1;
+      }
+    }
+
+    function ensureAudioLoaded(callback) {
+      const reciter = QURAN_DATA.reciters[currentReciterIndex];
+      if (audio.src !== reciter.url) {
+        audio.src = reciter.url;
+        audio.load();
+      }
+      if (audio.readyState >= 1) {
+        callback();
+      } else {
+        const onReady = () => {
+          audio.removeEventListener("loadedmetadata", onReady);
+          callback();
+        };
+        audio.addEventListener("loadedmetadata", onReady);
+      }
+    }
+
+    // High-precision playback monitor (checks every ~16ms so phrases NEVER bleed into next word)
+    function startMonitor() {
+      if (rafId) cancelAnimationFrame(rafId);
+
+      function tick() {
+        if (mode === "idle") return;
+
+        const t = audio.currentTime;
+        const dur = audio.duration || 1;
+        timeCurrent.textContent = formatTime(t);
+        progressFill.style.width = Math.min(100, (t / dur) * 100) + "%";
+
+        if (mode === "full") {
+          const ms = t * 1000;
+          const timings = QURAN_DATA.reciters[currentReciterIndex].timings;
+          for (let i = 0; i < timings.length; i++) {
+            if (ms >= timings[i][0] && ms <= timings[i][1]) {
+              highlightPhrase(i, false);
+              break;
+            }
+          }
+        } else if ((mode === "single" || mode === "guided") && stopAtSec !== null) {
+          if (t >= stopAtSec) {
+            audio.pause();
+            spotlight.classList.remove("speaking");
+            if (mode === "single") {
+              stopAtSec = null;
+              mode = "idle";
+              updateButtonsUI();
+              return;
+            }
+            if (mode === "guided") {
+              const nextIdx = activePhraseIndex + 1;
+              stopAtSec = null;
+              if (nextIdx < QURAN_DATA.phrases.length) {
+                guidedTimer = setTimeout(() => {
+                  if (mode === "guided") playPhraseRange(nextIdx, "guided");
+                }, 1350);
+              } else if (isRepeat) {
+                guidedTimer = setTimeout(() => {
+                  if (mode === "guided") playPhraseRange(0, "guided");
+                }, 1500);
+              } else {
+                stopAllAudio(true);
+              }
+              return;
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function playPhraseRange(idx, targetMode) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (guidedTimer) { clearTimeout(guidedTimer); guidedTimer = null; }
+
+      mode = targetMode;
+      updateButtonsUI();
+      highlightPhrase(idx, targetMode === "guided");
+
+      const timing = QURAN_DATA.reciters[currentReciterIndex].timings[idx];
+      const startSec = timing[0] / 1000;
+      const endSec = timing[1] / 1000;
+      stopAtSec = endSec;
+
+      ensureAudioLoaded(() => {
+        if (mode !== targetMode) return;
+        audio.currentTime = startSec;
+        audio.play().then(() => {
+          spotlight.classList.add("speaking");
+          startMonitor();
+        }).catch(() => {
+          stopAllAudio(false);
+          showToast("تأكدي من الاتصال بالإنترنت وحاولي مرة تانية.");
+        });
+      });
+    }
+
+    function playFullAyah() {
+      stopAllAudio(false);
+      mode = "full";
+      updateButtonsUI();
+
+      ensureAudioLoaded(() => {
+        if (mode !== "full") return;
+        if (audio.ended || (audio.duration && audio.currentTime >= audio.duration - 0.5)) {
+          audio.currentTime = 0;
+        }
+        audio.play().then(() => {
+          spotlight.classList.add("speaking");
+          startMonitor();
+        }).catch(() => {
+          stopAllAudio(false);
+          showToast("تأكدي من الاتصال بالإنترنت وحاولي مرة تانية.");
+        });
+      });
+    }
+
+    function loadReciter(index) {
+      const wasFull = mode === "full";
+      currentReciterIndex = index;
+      const reciter = QURAN_DATA.reciters[index];
+
+      document.querySelectorAll(".reciter-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === index);
+      });
+
+      stopAllAudio(true);
+      audio.src = reciter.url;
+      audio.load();
+      progressFill.style.width = "0%";
+      timeCurrent.textContent = "0:00";
+      updateButtonsUI();
+
+      if (wasFull) {
+        playFullAyah();
+      }
+    }
+
+    // Build Reciters UI
+    QURAN_DATA.reciters.forEach((r, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reciter-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = "<strong>" + r.name + "</strong><span>" + r.subtitle + "</span>";
+      btn.addEventListener("click", () => loadReciter(idx));
+      recitersRow.appendChild(btn);
+    });
+
+    // Build 15 Phrase Buttons UI
+    QURAN_DATA.phrases.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "phrase-btn";
+      btn.innerHTML = '<span class="phrase-num">' + toArabicNum(p.id) + '</span><span>' + p.text + '</span>';
+      btn.setAttribute("aria-label", "استمع للمقطع: " + p.text);
+      btn.addEventListener("click", () => playPhraseRange(idx, "single"));
+      phrasesContainer.appendChild(btn);
+      phraseButtons.push(btn);
+    });
+
+    // Audio Events
+    audio.addEventListener("loadedmetadata", () => {
+      timeTotal.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("ended", () => {
+      if (mode === "full") {
+        if (isRepeat) {
+          audio.currentTime = 0;
+          audio.play().then(() => startMonitor());
+        } else {
+          stopAllAudio(true);
+        }
+      }
+    });
+
+    // Button Handlers
+    btnFull.addEventListener("click", () => {
+      if (mode === "full") {
+        stopAllAudio(false);
+      } else {
+        audio.currentTime = 0;
+        playFullAyah();
+      }
+    });
+
+    btnGuided.addEventListener("click", () => {
+      if (mode === "guided") {
+        stopAllAudio(false);
+      } else {
+        playPhraseRange(0, "guided");
+      }
+    });
+
+    btnRepeat.addEventListener("click", () => {
+      isRepeat = !isRepeat;
+      btnRepeat.classList.toggle("active", isRepeat);
+      btnRepeat.setAttribute("aria-pressed", String(isRepeat));
+    });
+
+    progressBar.addEventListener("click", (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (rect.right - e.clientX) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+      progressFill.style.width = (ratio * 100) + "%";
+      timeCurrent.textContent = formatTime(audio.currentTime);
+    });
+
+    btnFontUp.addEventListener("click", () => {
+      fontSize = Math.min(46, fontSize + 3);
+      document.documentElement.style.setProperty("--quran-size", fontSize + "px");
+    });
+
+    btnFontDown.addEventListener("click", () => {
+      fontSize = Math.max(22, fontSize - 3);
+      document.documentElement.style.setProperty("--quran-size", fontSize + "px");
+    });
+
+    // Initialize first reciter
+    audio.src = QURAN_DATA.reciters[0].url;
+    updateButtonsUI();
+  </script>
+</body>
+</html>
